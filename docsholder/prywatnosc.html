@@ -13,14 +13,14 @@
       <img src="ikona.png" alt="">
       <div>
         <h1>Polityka prywatności</h1>
-        <p>DocsHolder · obowiązuje od 23 grudnia 2026 · <a href="#en">English</a></p>
+        <p>DocsHolder · obowiązuje od 24 grudnia 2026 · <a href="#en">English</a></p>
       </div>
     </header>
 
     <section class="karta">
       <h2>W skrócie</h2>
       <ul>
-        <li>Nie trzymamy Twoich plików. Dokumenty są zaszyfrowane w Twoim telefonie, a jeśli włączysz kopię, także w Twojej chmurze. Na nasz serwer trafiają tylko zaszyfrowane przesyłki dla rodziny, do czasu odbioru, i nie umiemy ich otworzyć.</li>
+        <li>Nie trzymamy Twoich plików. Dokumenty są zaszyfrowane w Twoim telefonie, a jeśli włączysz kopię, także w Twojej chmurze. Na nasz serwer trafiają tylko zaszyfrowane przesyłki dla rodziny, do czasu odbioru.</li>
         <li>Wszystko, co wychodzi z telefonu, jest zaszyfrowane. Wyjątki to tekst wysyłany do AI, jeśli się na to zgodzisz (idzie szyfrowanym połączeniem, ale AI musi go przeczytać), i dokumenty, które komuś wyślesz.</li>
         <li>AI jest do wyboru. Bez niego układasz dokumenty ręcznie i żaden dokument do AI nie trafia.</li>
         <li>Nie sprzedajemy danych, nie pokazujemy reklam i nie śledzimy Cię.</li>
@@ -29,7 +29,7 @@
 
     <section class="karta">
       <h2>Dokumenty</h2>
-      <p>Zdjęcia, pliki PDF, odczytany z nich tekst, nazwy i foldery są zapisane w telefonie i zaszyfrowane (AES-256). Tekst odczytuje system telefonu, bez wysyłania obrazu do internetu.</p>
+      <p>Zdjęcia, pliki PDF, odczytany z nich tekst, nazwy i foldery są zapisane w telefonie i zaszyfrowane: pliki algorytmem AES-256, a baza z tekstem i nazwami algorytmem ChaCha20. Tekst odczytuje system telefonu, bez wysyłania obrazu do internetu.</p>
     </section>
 
     <section class="karta">
@@ -37,6 +37,7 @@
       <p>Aplikacja pyta Cię o zgodę, zanim wyśle do AI jakikolwiek dokument. Zgodę cofniesz w każdej chwili w ustawieniach („Opis dokumentów przez AI”). Pojedynczy dokument wyłączysz przełącznikiem „Nie wysyłaj do AI”, także zaraz po dodaniu, zanim cokolwiek wyjdzie z telefonu.</p>
       <p><strong>Co trafia do AI.</strong> Jeśli się zgodzisz, aplikacja wysyła odczytany tekst dokumentu i nazwę pliku przez nasz serwer do usługi Claude firmy Anthropic. W tekście jest to, co w dokumencie: imiona, adresy, kwoty, a np. w wynikach badań także dane o zdrowiu. Zgoda obejmuje również takie dane.</p>
       <p><strong>Co nie trafia do AI.</strong> Zdjęcia, skany i pliki PDF. Przed wysłaniem telefon zakrywa numery PESEL, dowodów, paszportów, kont i kart, a gdy używasz aplikacji w innym języku niż polski, wszystkie długie numery. Numer źle odczytany z niewyraźnego zdjęcia może nie zostać zakryty.</p>
+      <p><strong>Dokumenty wspólne z rodziną.</strong> Gdy bliska osoba używa AI, tekst wspólnego dokumentu może trafić do AI także z jej telefonu. Nie trafi, jeśli u Ciebie AI jest wyłączone albo przy tym dokumencie włączysz „Nie wysyłaj do AI”.</p>
       <p>AI zwraca nazwę, folder, termin, słowa do szukania i krótki opis. Żeby znaleźć dokumenty dotyczące tej samej sprawy, aplikacja wysyła tą samą drogą krótkie opisy dokumentów i nazwy spraw. Gdy korzystasz z pomocnika podłączania NAS-a, wysyła też treść tej rozmowy, adres NAS-a w Twojej sieci i wynik sprawdzenia połączenia, bez hasła z formularza. Ten pomocnik działa tylko wtedy, gdy go użyjesz, także przy wyłączonym opisie dokumentów.</p>
       <p><strong>Co dzieje się z tekstem.</strong> Nasz serwer go nie zapisuje, liczy tylko, ile razy dziennie konto użyło AI i ile dokumentów opisało. Anthropic przetwarza go według swoich zasad dla klientów API, nie używa go do trenowania modeli i usuwa najpóźniej po 30 dniach. Wyjątek: tekst oznaczony jako naruszenie zasad Anthropic może trzymać do 2 lat, a same wyniki takiego sprawdzenia do 7 lat.</p>
     </section>
@@ -47,16 +48,18 @@
       <ul>
         <li>numer konta, sposób logowania i adres e-mail, który podało Apple albo Google (Apple może podać adres zastępczy),</li>
         <li>klucz do Twojej kopii w chmurze, zaszyfrowany dodatkowym kluczem serwera. Służy wyłącznie do tego, żeby kopia otworzyła się na Twoim nowym telefonie,</li>
-        <li>zaszyfrowaną listę Twoich miejsc na kopie i zaszyfrowany klucz rodziny, żeby nowy telefon sam się połączył,</li>
+        <li>zaszyfrowaną listę Twoich miejsc na kopie z danymi dostępu do nich i zaszyfrowany klucz rodziny, żeby nowy telefon sam się połączył,</li>
+        <li>dzienne liczniki: ile razy użyto AI i ile wysłano do rodziny,</li>
         <li>numer, rodzaj i datę ważności subskrypcji,</li>
         <li>treść i język Twoich próśb o nowe funkcje, jeśli je wyślesz.</li>
       </ul>
+      <p>Klucze i lista miejsc na kopie leżą na serwerze zaszyfrowane. Żeby nowy telefon działał od razu po zalogowaniu, serwer musi jednak umieć je odblokować, więc technicznie mógłby to zrobić ktoś z pełnym dostępem do niego. Używamy ich tylko do połączenia Twojego telefonu. Samych dokumentów na serwerze nie ma, oprócz przesyłek dla rodziny, które czekają na odbiór.</p>
       <p>Haseł do Apple ani do Google nie widzimy, bo wpisujesz je na stronach tych firm.</p>
     </section>
 
     <section class="karta">
       <h2>Rodzina</h2>
-      <p>Gdy przełożysz dokument na półkę „Rodzina”, telefon szyfruje go kluczem rodziny i wysyła na nasz serwer. Klucz przechodzi między telefonami kodem QR i na serwerze leży tylko w postaci, której nie umiemy otworzyć. Przesyłka znika z serwera po odebraniu, a nieodebrana po 60 dniach. Osoby w rodzinie widzą Twój adres e-mail i dokumenty, które im udostępnisz. Odebrane kopie zostają w ich telefonach.</p>
+      <p>Gdy przełożysz dokument na półkę „Rodzina”, telefon szyfruje go kluczem rodziny i wysyła na nasz serwer. Klucz przechodzi między telefonami kodem QR, a na serwerze leży zaszyfrowany, na zasadach opisanych w części „Konto”. Przesyłka znika z serwera po odebraniu, a nieodebrana po 60 dniach. Osoby w rodzinie widzą Twój adres e-mail i dokumenty, które im udostępnisz. Odebrane kopie zostają w ich telefonach.</p>
     </section>
 
     <section class="karta">
@@ -66,7 +69,7 @@
 
     <section class="karta">
       <h2>Kopia w chmurze</h2>
-      <p>Jeśli ją włączysz, aplikacja zapisuje zaszyfrowane kopie dokumentów w miejscu, które wybierzesz: iCloud, Dysk Google albo Twój NAS. Pliki mają losowe nazwy i bez Twojego konta nikt ich nie otworzy.</p>
+      <p>Jeśli ją włączysz, aplikacja zapisuje zaszyfrowane kopie dokumentów w miejscu, które wybierzesz: iCloud, Dysk Google albo Twój NAS. Pliki mają losowe nazwy, a kto ma dostęp tylko do tej chmury, nie otworzy ich.</p>
     </section>
 
     <section class="karta">
@@ -77,13 +80,13 @@
 
     <section class="karta">
       <h2>Kto odpowiada za dane i Twoje prawa</h2>
-      <p>Administratorem danych jest Bud-Profit Serhii Dontsov, ul. Karola Taylora 1/13, 02-495 Warszawa, NIP 5223318150, REGON 540239250. Dane konta przetwarzamy, żeby wykonać umowę o korzystanie z aplikacji, a tekst wysyłany do AI, także z danymi o zdrowiu, na podstawie Twojej wyraźnej zgody. Pomagają nam Supabase (serwer w Unii Europejskiej) i Anthropic (AI, także w USA, na podstawie standardowych klauzul umownych). Dane trzymamy do usunięcia konta.</p>
+      <p>Administratorem danych jest Bud-Profit Serhii Dontsov, ul. Karola Taylora 1/13, 02-495 Warszawa, NIP 5223318150, REGON 540239250. Dane konta przetwarzamy, żeby wykonać umowę o korzystanie z aplikacji, a tekst wysyłany do AI, także z danymi o zdrowiu, na podstawie Twojej wyraźnej zgody. Pomagają nam Supabase (serwer w Unii Europejskiej) i Anthropic (AI, także w USA, na podstawie standardowych klauzul umownych). Dane trzymamy do usunięcia konta, z wyjątkami opisanymi w części „Usunięcie danych”. Te wyjątki i dzienne liczniki opieramy na naszym uzasadnionym interesie, czyli ochronie przed nadużyciami.</p>
       <p>Masz prawo zobaczyć swoje dane, poprawić je, usunąć, ograniczyć ich użycie, przenieść je, sprzeciwić się i cofnąć zgodę. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych albo do urzędu ochrony danych w swoim kraju.</p>
     </section>
 
     <section class="karta">
       <h2>Usunięcie danych</h2>
-      <p>W aplikacji: Ustawienia, Konto, Usuń konto. Usuwa to konto, klucz i wszystkie dane konta z naszego serwera od razu i na zawsze. Subskrypcję anuluj osobno w ustawieniach konta Apple. Kopię w chmurze możesz usunąć w aplikacji (Kopia w chmurze, Wyłącz i usuń kopię), a dostęp do Dysku Google cofnąć w ustawieniach konta Google. Dokumenty w telefonie znikają razem z aplikacją.</p>
+      <p>W aplikacji: Ustawienia, Konto, Usuń konto. Usuwa to z naszego serwera od razu i na zawsze konto, adres e-mail, klucze, listę miejsc na kopie, prośby i przesyłki dla rodziny. Na krótko zostają dwie rzeczy bez Twojego adresu i nazwiska: dzienne liczniki użycia pod skrótem numeru z Apple albo Google (do 40 dni, żeby zakładanie konta od nowa nie omijało limitów) i numer subskrypcji bez połączenia z kontem (około tygodnia po jej końcu, żeby zwróconego zakupu nie dało się użyć drugi raz). Subskrypcję anuluj osobno w ustawieniach konta Apple. Kopię w chmurze możesz usunąć w aplikacji (Kopia w chmurze, Wyłącz i usuń kopię), a dostęp do Dysku Google cofnąć w ustawieniach konta Google. Dokumenty w telefonie znikają razem z aplikacją.</p>
     </section>
 
     <section class="karta">
@@ -93,15 +96,16 @@
 
     <section class="karta" id="en" lang="en">
       <h2>Privacy policy (English)</h2>
-      <p>We don't keep your files. Your documents are encrypted on your phone and, if you turn on the backup, in your own cloud storage. AI is optional: without it you sort documents by hand and no document goes to AI. Everything that leaves the phone is encrypted, except text sent to AI with your consent and documents you share yourself. We do not sell data, show ads or track you.</p>
-      <p><strong>Account.</strong> You sign in with Apple or Google. Our server (Supabase, Frankfurt, EU) stores only your account number, sign-in method, the email address provided by Apple or Google, the key to your cloud backup, encrypted with an additional server key so that your backup opens on a new phone, an encrypted list of your backup places, an encrypted family key, AI usage counts, the subscription number, type and expiry date and, if you send them, the text and language of your feature requests.</p>
-      <p><strong>Family.</strong> Documents you put on the Family shelf are encrypted on your phone with a family key that we cannot open, stored on our server until collected (at most 60 days) and then deleted. Family members see your email address and the documents you share.</p>
+      <p>We don't keep your files. Your documents are encrypted on your phone (files with AES-256, the database with text and names with ChaCha20) and, if you turn on the backup, in your own cloud storage. AI is optional: without it you sort documents by hand and no document goes to AI. Everything that leaves the phone is encrypted, except text sent to AI with your consent and documents you share yourself. We do not sell data, show ads or track you.</p>
+      <p><strong>Account.</strong> You sign in with Apple or Google. Our server (Supabase, Frankfurt, EU) stores only your account number, sign-in method, the email address provided by Apple or Google, the key to your cloud backup, encrypted with an additional server key so that your backup opens on a new phone, an encrypted list of your backup places with the access details for them, an encrypted family key, daily counts of AI use and of what you send to family, the subscription number, type and expiry date and, if you send them, the text and language of your feature requests.</p>
+      <p>The keys and the list of backup places are stored encrypted. So that a new phone works right after you sign in, however, the server must be able to unlock them, which means that someone with full access to the server technically could too. We use them only to connect your phone. The documents themselves are not on the server, except for family deliveries waiting to be collected.</p>
+      <p><strong>Family.</strong> Documents you put on the Family shelf are encrypted on your phone with a family key, stored on our server until collected (at most 60 days) and then deleted. The key passes between phones by QR code and is stored on the server encrypted, as described under "Account". Family members see your email address and the documents you share. If a family member uses AI, the text of a shared document may also go to AI from their phone, unless AI is off for you or you turn on "Don't send to AI" for that document.</p>
       <p><strong>Subscription.</strong> Apple handles payment. We never see your payment details, only the transaction number, subscription type, expiry date and refund status.</p>
       <p><strong>AI descriptions.</strong> The app asks for your consent before sending any document to AI, and you can withdraw it in settings at any time. The "Don't send to AI" switch excludes a single document, also right after you add it, before anything leaves the phone. With your consent the app sends the recognised text of a document and the file name through our server to Anthropic's Claude. The text contains what the document contains: names, addresses, amounts and, for example in test results, health data. Your consent covers such data too. Photos, scans and PDF files are never sent. Long numbers, such as ID, passport, bank account and card numbers, are masked first, but a number misread from a blurry photo may not be masked. To find documents about the same matter, the app sends short descriptions of documents and case names the same way. If you use the NAS setup helper, it also sends that conversation, the NAS address in your network and the connection check result, without the password from the form, also when AI descriptions are off. Our server does not store the text. Anthropic processes it under its API terms, does not use it to train models and deletes it within 30 days. Exception: text flagged as violating Anthropic's usage policy may be kept for up to 2 years, and the results of such checks for up to 7 years.</p>
-      <p><strong>Backup.</strong> If enabled, encrypted copies of your documents are saved to iCloud, Google Drive or your own NAS, under random file names.</p>
+      <p><strong>Backup.</strong> If enabled, encrypted copies of your documents are saved to iCloud, Google Drive or your own NAS, under random file names. Someone who only has access to that cloud cannot open them.</p>
       <p><strong>Google Drive.</strong> DocsHolder only requests access to its own hidden app folder (<code>drive.appdata</code>) and cannot see or change any other files in your Drive. Google sign-in provides only your email address and account identifier. DocsHolder's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. This data is not shared, used for advertising or used to train AI models.</p>
-      <p><strong>Deleting your data.</strong> In the app: Settings, Account, Delete account. This immediately and permanently removes your account, key and all account data from our server. Cancel a subscription separately in your Apple account settings. You can delete the cloud backup in the app and revoke access to Google Drive in your Google account settings. Documents on your phone are deleted together with the app.</p>
-      <p><strong>Who is responsible and your rights.</strong> The data controller is Bud-Profit Serhii Dontsov, ul. Karola Taylora 1/13, 02-495 Warsaw, Poland, tax ID (NIP) 5223318150. We process account data to perform the contract for using the app, and text sent to AI, including health data, on the basis of your explicit consent. Our processors are Supabase (server in the European Union) and Anthropic (AI, also in the USA, under standard contractual clauses). We keep the data until you delete your account. You have the right to access, correct, delete, restrict and transfer your data, to object and to withdraw consent, and to complain to the data protection authority in your country or to the Polish one (UODO). Contact: <a href="mailto:docsholder.biuro@gmail.com">docsholder.biuro@gmail.com</a>.</p>
+      <p><strong>Deleting your data.</strong> In the app: Settings, Account, Delete account. This immediately and permanently removes your account, email address, keys, list of backup places, feature requests and family deliveries from our server. Two things without your name or address stay for a short time: daily usage counts under a hash of your Apple or Google identifier (up to 40 days, so that creating a new account does not reset the limits) and the subscription number with no link to an account (about a week after it ends, so that a refunded purchase cannot be used again). Cancel a subscription separately in your Apple account settings. You can delete the cloud backup in the app and revoke access to Google Drive in your Google account settings. Documents on your phone are deleted together with the app.</p>
+      <p><strong>Who is responsible and your rights.</strong> The data controller is Bud-Profit Serhii Dontsov, ul. Karola Taylora 1/13, 02-495 Warsaw, Poland, tax ID (NIP) 5223318150. We process account data to perform the contract for using the app, and text sent to AI, including health data, on the basis of your explicit consent. Our processors are Supabase (server in the European Union) and Anthropic (AI, also in the USA, under standard contractual clauses). We keep the data until you delete your account, except as described under "Deleting your data". We base those exceptions and the daily counts on our legitimate interest in preventing abuse. You have the right to access, correct, delete, restrict and transfer your data, to object and to withdraw consent, and to complain to the data protection authority in your country or to the Polish one (UODO). Contact: <a href="mailto:docsholder.biuro@gmail.com">docsholder.biuro@gmail.com</a>.</p>
     </section>
 
     <p class="male"><a href="./">DocsHolder</a></p>
